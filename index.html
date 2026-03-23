@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GeoScope</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f8fafc;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            padding: 15px 30px;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to right, #2563eb, #38bdf8);
+            color: white;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: white;
+            color: #2563eb;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #e0f2fe;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 50px;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #0f172a;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+
+<nav>
+    <h1>GeoScope</h1>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="map.html">Map</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <h2><b>Explore Spatial Data in One Platform</b></h2>
+    <p><i>GeoScope membantu visualisasi data spasial seperti banjir, ruang terbuka hijau, dan kemacetan dalam satu peta interaktif.</i></p>
+</header>
+
+<main>
+<section class="features">
+    <h2>Fitur Utama</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Multitema</h3>
+            <p>Menampilkan berbagai tema analisis spasial.</p>
+        </div>
+        <div class="card">
+            <h3>Berbasis Web</h3>
+            <p>Dapat diakses kapan saja tanpa instalasi.</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>© 2026 GeoScope</p>
+</footer>
+
+</body>
+</html>

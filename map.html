@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map - GeoScope</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f8fafc;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            padding: 15px 30px;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* CONTROL */
+        .control {
+            padding: 15px;
+            background: white;
+            margin: 15px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* MAP */
+        #map {
+            height: 75vh;
+            margin: 15px;
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #0f172a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>GeoScope</h1>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="map.html">Map</a>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+<div class="control">
+    <h3>Pilih Tema</h3>
+    <select id="themeSelect">
+        <option value="">-- Pilih --</option>
+        <option value="rth">Ruang Terbuka Hijau</option>
+    </select>
+</div>
+
+<div id="map"></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 GeoScope</p>
+</footer>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+// INIT MAP
+var map = L.map('map').setView([-6.2, 106.8], 11);
+
+// BASEMAP
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+// LAYER
+var layerRTH;
+
+// API RTH MAPID
+fetch('https://geoserver.mapid.io/layers_new/get_layer?api_key=96182a49207a421f974977b4cc184c61&layer_id=6994970ce12474627ae9bda9&project_id=698dcfe49e209fa19435595f')
+.then(res => res.json())
+.then(data => {
+    console.log(data);
+
+    layerRTH = L.geoJSON(data, {
+        style: {
+            color: 'green',
+            fillColor: 'green',
+            fillOpacity: 0.5
+        },
+        onEachFeature: function(feature, layer) {
+            let props = feature.properties;
+            let content = "";
+
+            for (let key in props) {
+                content += "<b>" + key + ":</b> " + props[key] + "<br>";
+            }
+
+            layer.bindPopup(content);
+        }
+    });
+});
+
+// SWITCH
+document.getElementById('themeSelect').addEventListener('change', function() {
+
+    if (layerRTH) map.removeLayer(layerRTH);
+
+    if (this.value === "rth") {
+        layerRTH.addTo(map);
+        map.fitBounds(layerRTH.getBounds());
+    }
+});
+</script>
+
+</body>
+</html>
